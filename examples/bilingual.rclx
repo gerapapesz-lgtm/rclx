@@ -1,0 +1,89 @@
+RCLX 0.2
+
+# A bilingual changelog: Hungarian is the default language, English the second one.
+PROJECT@hu "Minta alkalmazás"
+PROJECT@en "Sample app"
+ID "sample-app"
+CHANNEL stable
+LANGUAGES hu en
+
+RELEASE 2.1.0
+STATUS planned
+SUMMARY@hu "Tervezett: offline mód."
+SUMMARY@en "Planned: offline mode."
+
+CHANGE SA-2.1.0-01
+TYPE added
+SCOPE sync
+AUDIENCE user
+IMPACT minor
+TITLE@hu "Offline mód"
+TITLE@en "Offline mode"
+ENDCHANGE
+
+ENDRELEASE
+
+RELEASE 2.0.0
+DATE 2026-11-29
+STATUS released
+SUMMARY@hu "Nagy API-frissítés és gyorsabb indulás."
+SUMMARY@en "A major API update and faster start-up."
+COMPATIBILITY "Windows 10 1809+"
+
+CHANGE SA-2.0.0-01
+TYPE changed
+SCOPE api
+AUDIENCE developer
+IMPACT major
+BREAKING true
+TITLE@hu "Új hitelesítési kérés"
+TITLE@en "New authentication request"
+DETAIL@hu "A kérésben kötelező az account mező."
+DETAIL@en "Requests must now include the account field."
+REF "MIGRATION-GUIDE"
+NOTE@hu "Frissítés előtt állítsd át az integrációkat."
+NOTE@en "Update integrations before upgrading."
+ENDCHANGE
+
+CHANGE SA-2.0.0-02
+TYPE performance
+SCOPE startup
+AUDIENCE all
+IMPACT patch
+TITLE@hu "Gyorsabb indulás"
+TITLE@en "Faster start-up"
+DETAIL@hu "Az inicializálás párhuzamosan fut."
+DETAIL@hu "Hidegindításnál kb. 40%-kal gyorsabb."
+DETAIL@en "Initialisation runs in parallel."
+DETAIL@en "About 40% faster on a cold start."
+TAG "startup"
+TAG "perf"
+ENDCHANGE
+
+CHANGE SA-2.0.0-03
+TYPE security
+SCOPE auth
+AUDIENCE admin
+IMPACT patch
+TITLE@hu "Rövidebb munkamenet-élettartam"
+TITLE@en "Shorter session lifetime"
+REF "SEC-12"
+AUTHOR "gera"
+ENDCHANGE
+
+ENDRELEASE
+
+RELEASE 1.0.0
+DATE 2026-06-01
+STATUS released
+
+CHANGE SA-1.0.0-01
+TYPE added
+AUDIENCE all
+IMPACT minor
+TITLE@hu "Első kiadás"
+TITLE@en "First release"
+ENDCHANGE
+
+ENDRELEASE
+ENDRCLX

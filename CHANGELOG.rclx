@@ -1,0 +1,86 @@
+RCLX 0.2
+
+PROJECT "RCLX specification"
+ID "rclx-spec"
+CHANNEL draft
+LANGUAGES hu en
+
+RELEASE 0.2.0
+DATE 2026-11-29
+STATUS released
+SUMMARY@hu "Többnyelvűség, rugalmasabb kötelező mezők, azonosító-séma."
+SUMMARY@en "Multilingual text, relaxed required fields, identifier scheme."
+
+CHANGE RCLX-0.2.0-01
+TYPE added
+SCOPE syntax
+AUDIENCE all
+IMPACT minor
+TITLE@hu "Nyelvi utótag a szöveges mezőkön (TITLE@hu, TITLE@en) és LANGUAGES direktíva"
+TITLE@en "Language suffix on text directives (TITLE@hu, TITLE@en) and the LANGUAGES directive"
+DETAIL@hu "Megjelenítéskor a kért nyelv, majd az alapnyelv, majd az első elérhető szöveg látszik."
+DETAIL@en "Presentation falls back from the requested language to the default language, then to the first available text."
+ENDCHANGE
+
+CHANGE RCLX-0.2.0-02
+TYPE changed
+SCOPE validation
+AUDIENCE all
+IMPACT minor
+TITLE@hu "A DETAIL opcionális lett"
+TITLE@en "DETAIL became optional"
+ENDCHANGE
+
+CHANGE RCLX-0.2.0-03
+TYPE changed
+SCOPE validation
+AUDIENCE all
+IMPACT minor
+TITLE@hu "A DATE csak kiadott és visszavont kiadásnál kötelező"
+TITLE@en "DATE is required only for released and yanked releases"
+ENDCHANGE
+
+CHANGE RCLX-0.2.0-04
+TYPE added
+SCOPE syntax
+AUDIENCE all
+IMPACT minor
+TITLE@hu "Kiadások sorrendje: a legújabb elöl"
+TITLE@en "Release order: newest first"
+ENDCHANGE
+
+CHANGE RCLX-0.2.0-05
+TYPE added
+SCOPE syntax
+AUDIENCE all
+IMPACT minor
+TITLE@hu "Azonosító-szintaxis és ajánlott séma (PREFIX-verzió-sorszám)"
+TITLE@en "Identifier syntax and recommended scheme (PREFIX-version-counter)"
+ENDCHANGE
+
+CHANGE RCLX-0.2.0-06
+TYPE docs
+SCOPE spec
+AUDIENCE all
+IMPACT none
+TITLE@hu "Biztonsági fejezet, érvénytelen példafájlok tesztekhez"
+TITLE@en "Security section, invalid example files for tests"
+ENDCHANGE
+
+ENDRELEASE
+
+RELEASE 0.1.0
+DATE 2026-11-29
+STATUS released
+
+CHANGE RCLX-0.1.0-01
+TYPE added
+SCOPE spec
+AUDIENCE all
+IMPACT minor
+TITLE@hu "Első vázlat"
+TITLE@en "First draft"
+ENDCHANGE
+
+ENDRELEASE
+ENDRCLX

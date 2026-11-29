@@ -1,0 +1,41 @@
+RCLX 0.1
+
+PROJECT "SAM"
+ID "sam"
+CHANNEL stable
+
+RELEASE 1.4.0
+DATE 2026-11-29
+STATUS released
+SUMMARY "Asset management and synchronization improvements."
+
+CHANGE SAM-104
+TYPE added
+SCOPE assets
+AUDIENCE user
+IMPACT minor
+TITLE "Asset dashboard"
+DETAIL "Added a central overview of managed assets."
+REF "ISSUE-104"
+ENDCHANGE
+
+CHANGE SAM-105
+TYPE fixed
+SCOPE sync
+AUDIENCE user
+IMPACT patch
+TITLE "Synchronization status"
+DETAIL "Corrected a status that could remain stale after completion."
+ENDCHANGE
+
+CHANGE SAM-106
+TYPE performance
+SCOPE startup
+AUDIENCE all
+IMPACT patch
+TITLE "Faster startup"
+DETAIL "Reduced startup time by optimizing initialization."
+ENDCHANGE
+
+ENDRELEASE
+ENDRCLX
