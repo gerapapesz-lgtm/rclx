@@ -1,10 +1,11 @@
 # RCLX — Release Change Language
 
 **HU** · Strukturált, kétnyelvű (több nyelvű) changelog-formátum `.rclx` kiterjesztéssel. Ember által olvasható és
-írható, gép által egyszerűen ellenőrizhető; egyetlen fájlban tartja a projekt teljes kiadási történetét.
+írható, gép által egyszerűen ellenőrizhető; egyetlen fájlban tartja a projekt teljes kiadási történetét – a 0.3 óta
+az ütemtervét (roadmap) is.
 
 **EN** · A structured, multilingual changelog format with the `.rclx` extension. Readable and writable by people,
-easy to validate by software; one file holds a project's whole release history.
+easy to validate by software; one file holds a project's whole release history – and, since 0.3, its roadmap.
 
 ```rclx
 RCLX 0.2
@@ -34,7 +35,7 @@ ENDRCLX
 
 | Path | |
 | --- | --- |
-| [SPECIFICATION.md](SPECIFICATION.md) | The current specification (0.2) |
+| [SPECIFICATION.md](SPECIFICATION.md) | The current specification (0.3: releases, changes and a roadmap) |
 | [examples/](examples) | Valid example files |
 | [examples/invalid/](examples/invalid) | Files every validator must reject (test fixtures) |
 | [spec-archive/](spec-archive) | Earlier drafts |
@@ -44,7 +45,8 @@ ENDRCLX
 
 - **Grandfile** (Windows) opens `.rclx` files as a release-history view: validation with exact positions, syntax
   highlighting, type / audience / scope filters, language switch, a form to add changes with the next free
-  identifier, canonical formatting and Markdown / HTML export. Its parser is the current reference implementation
+  identifier, canonical formatting and Markdown / HTML export; since 0.3 a roadmap view (progress, milestones,
+  board by state). Its parser is the current reference implementation
   (`src/Grandfile.Rclx` in the Grandfile repository).
 
 ## Name

@@ -1,9 +1,9 @@
 # RCLX — Release Change Language
 
-## Specification 0.2
+## Specification 0.3
 
 **Status:** Draft / Experimental
-**Specification version:** 0.2 (supersedes [0.1](spec-archive/RCLX-Specification-0.1.md))
+**Specification version:** 0.3 (supersedes [0.2](spec-archive/RCLX-Specification-0.2.md) and [0.1](spec-archive/RCLX-Specification-0.1.md))
 **File extension:** `.rclx`
 **Signature:** the first directive of the file is `RCLX <version>`
 **MIME type:** not assigned (tools may use `text/x-rclx` internally)
@@ -29,6 +29,7 @@ RCLX is not tied to a programming language, repository host, or release platform
 - Changes for users and for developers in the same file.
 - Explicit change type, impact, scope, audience and references.
 - **Multilingual text in the same file** (new in 0.2).
+- **A roadmap next to the history**: what is planned, in progress, done or dropped (new in 0.3).
 - Forward-compatible versioning of the format.
 - No executable content, no embedded scripting, no includes.
 
@@ -36,8 +37,9 @@ RCLX is not tied to a programming language, repository host, or release platform
 
 1. Header (`RCLX <version>`)
 2. Project block
-3. One or more release blocks, **newest first**
-4. `ENDRCLX`
+3. Optional roadmap block (`ROADMAP` … `ENDROADMAP`, new in 0.3, see §7.2)
+4. Release blocks, **newest first** (at least one, unless the file has a roadmap)
+5. `ENDRCLX`
 
 ```rclx
 RCLX 0.2
@@ -74,8 +76,10 @@ ENDRCLX
 - Each directive occupies one line: a keyword, optionally followed by one space and a value.
 - Keywords are case-sensitive and uppercase: `[A-Z][A-Z0-9_-]*`. Directives of project-specific extensions should
   start with `X-` (for example `X-JIRA-EPIC "PROJ-12"`); validators warn about them but tools preserve them.
-- Values of `TYPE`, `SCOPE`, `AUDIENCE`, `IMPACT`, `STATUS`, `CHANNEL` and `BREAKING` are bare lowercase words
-  (`[a-z0-9][a-z0-9._-]*`).
+- Values of `TYPE`, `SCOPE`, `AUDIENCE`, `IMPACT`, `STATUS`, `CHANNEL`, `BREAKING`, `STATE` and `PRIORITY` are bare
+  lowercase words (`[a-z0-9][a-z0-9._-]*`).
+- Versions, dates, periods, numbers and identifiers (`RELEASE`, `CHANGE`, `ITEM`, `DATE`, `UPDATED`, `TARGET`, `WHEN`,
+  `PROGRESS`, `DEPENDS`, `LANGUAGES`) are written bare, never quoted.
 - Text values are strings in double quotes. Strings may contain any UTF-8 text.
 - Escape sequences inside strings: `\\`, `\"`, `\n`, `\t`. Any other backslash sequence is an error.
 - A line whose first non-blank character is `#` is a comment. Comments are ignored by parsers.
@@ -100,7 +104,8 @@ TITLE@en "Faster start-up"
   appear **at most once per language**.
 - Repeatable directives (`DETAIL`, `NOTE`) are collected per language; their order is preserved per language.
 - Non-localizable directives (`ID`, `CHANNEL`, `RELEASE`, `DATE`, `STATUS`, `TYPE`, `SCOPE`, `AUDIENCE`, `IMPACT`,
-  `BREAKING`, `REF`, `AUTHOR`, `TAG`) must not have a suffix.
+  `BREAKING`, `REF`, `AUTHOR`, `TAG`, and the roadmap's `UPDATED`, `ITEM`, `STATE`, `PRIORITY`, `TARGET`, `WHEN`,
+  `PROGRESS`, `DEPENDS`) must not have a suffix.
 
 **Language fallback for presentation.** A tool showing language *L* uses, for each piece of text: the text in *L*;
 otherwise the text in the default language; otherwise the first available text in file order. Tools should indicate
@@ -208,6 +213,66 @@ ENDCHANGE
   release that introduced the change and `nn` a two-digit counter within that release, e.g. `GF-0.6.0-03`.
   Tools that create entries should propose the next free identifier of this scheme.
 
+### 7.2 Roadmap (new in 0.3)
+
+The release blocks record what happened; the optional roadmap block records what is coming. It stands after the
+project block and before the releases; a file has at most one.
+
+```rclx
+ROADMAP
+UPDATED 2026-12-02
+SUMMARY@hu "Merre tart a projekt"
+SUMMARY@en "Where the project is heading"
+
+ITEM GF-R-01
+STATE in-progress
+SCOPE ui
+PRIORITY high
+TARGET 0.10.0
+PROGRESS 40
+TITLE@hu "Megújult felület"
+TITLE@en "Redesigned interface"
+DETAIL@en "The sidebar stays clear with many open files."
+ENDITEM
+
+ITEM GF-R-02
+STATE planned
+WHEN 2027-Q1
+TITLE@hu "Mappanézet"
+TITLE@en "Folder view"
+DEPENDS GF-R-01
+ENDITEM
+
+ENDROADMAP
+```
+
+Roadmap block directives (all optional): `UPDATED` (ISO date of the last review), `SUMMARY` (localizable).
+
+Item directives:
+
+| Directive | Meaning |
+| --- | --- |
+| `ITEM <id>` | Starts the item. The identifier follows §7.1 and is unique in the whole file (recommended: `<PREFIX>-R-<nn>`) |
+| `STATE` | **Required.** `idea`, `planned`, `in-progress`, `done` or `dropped` |
+| `TITLE` | **Required** (at least one language). Short, single line |
+| `DETAIL`, `NOTE` | Longer text, notes (repeatable, localizable) |
+| `SCOPE` | Area, like the change scope |
+| `PRIORITY` | `low`, `normal`, `high` or `critical` |
+| `TARGET` | Version the item is meant to ship in; may name a `RELEASE` of the file (planned or released) |
+| `WHEN` | Expected time: `YYYY`, `YYYY-Hn` (half year), `YYYY-Qn` (quarter), `YYYY-MM` or `YYYY-MM-DD` |
+| `PROGRESS` | Whole number 0–100 |
+| `DEPENDS <id>` | Another item this one needs first (repeatable) |
+| `REF`, `TAG` | As for changes (repeatable) |
+
+Each item ends with `ENDITEM`, the block with `ENDROADMAP`.
+
+**Presentation.** Tools may show a board by state, a milestone track (items grouped by `TARGET`, or by `WHEN` when
+there is no target, ordered by version and time) and overall progress. Suggested progress when `PROGRESS` is absent:
+`done` 100, `in-progress` 50, otherwise 0; `dropped` items are left out of totals.
+
+**Delivered items.** When an item ships, set `STATE done` and its `TARGET` to the released version; the changes in that
+release describe what actually changed. Items are not removed, so the roadmap keeps its history.
+
 ## 8. Change types
 
 - `added` — new capability
@@ -255,32 +320,39 @@ the directive that follows it.
 
 ## 14. Validation
 
-A conforming RCLX 0.2 file:
+A conforming RCLX 0.3 file:
 
 1. starts with a valid `RCLX` header;
 2. contains exactly one project block with `PROJECT` and `ID`;
-3. contains at least one release;
+3. contains at least one release, or a roadmap;
 4. gives every release `RELEASE` and `STATUS`, and `DATE` when the status is `released` or `yanked`;
 5. closes every release with `ENDRELEASE` and the file with `ENDRCLX`;
 6. gives every change a non-empty identifier that is unique within the file;
 7. gives every change a `TYPE` and at least one `TITLE`;
 8. closes every change with `ENDCHANGE`;
+8a. has at most one `ROADMAP` block, outside any release, closed with `ENDROADMAP`; gives every item an identifier,
+    a `STATE` and at least one `TITLE`, and closes it with `ENDITEM`; uses valid `WHEN` periods, `UPDATED` dates and
+    `PROGRESS` numbers;
 9. uses valid strings, escapes and language tags;
 10. does not repeat a non-repeatable directive (per language for localized ones).
 
 Recommended severities:
 
 - **Error:** missing required directives, invalid nesting, duplicate identifiers, unterminated blocks, malformed
-  strings or language tags, invalid dates, a non-repeatable directive repeated.
-- **Warning:** unknown type, status, audience or impact; unknown directive; a language not listed in `LANGUAGES`;
-  releases not newest first; content after `ENDRCLX`.
-- **Info:** non-canonical directive order; a change without a `TITLE` in one of the `LANGUAGES`.
+  strings or language tags, invalid dates or periods, progress outside 0–100, a non-repeatable directive repeated.
+- **Warning:** unknown type, status, audience, impact, state or priority; unknown directive; a language not listed in
+  `LANGUAGES`; releases not newest first; content after `ENDRCLX`; `DEPENDS` naming an unknown item or itself.
+- **Info:** non-canonical directive order; a change or item without a `TITLE` in one of the `LANGUAGES`; a `done`
+  item whose `TARGET` is not among the releases; a roadmap in a file whose header says 0.1 or 0.2.
 
 ## 15. Canonical order
 
 Writers and formatters emit:
 
-- **File:** `RCLX` → `PROJECT` → `ID` → `CHANNEL` → `LANGUAGES` → releases (newest first) → `ENDRCLX`
+- **File:** `RCLX` → `PROJECT` → `ID` → `CHANNEL` → `LANGUAGES` → roadmap → releases (newest first) → `ENDRCLX`
+- **Roadmap:** `ROADMAP` → `UPDATED` → `SUMMARY` → items → `ENDROADMAP`
+- **Item:** `ITEM` → `STATE` → `SCOPE` → `PRIORITY` → `TARGET` → `WHEN` → `PROGRESS` → `TITLE` → `DETAIL` → `DEPENDS`
+  → `REF` → `TAG` → `NOTE` → `ENDITEM`
 - **Release:** `RELEASE` → `DATE` → `STATUS` → `SUMMARY` → `COMPATIBILITY` → changes → `ENDRELEASE`
 - **Change:** `CHANGE` → `TYPE` → `SCOPE` → `AUDIENCE` → `IMPACT` → `BREAKING` → `TITLE` → `DETAIL` → `REF` →
   `AUTHOR` → `TAG` → `NOTE` → `ENDCHANGE`
@@ -295,6 +367,13 @@ Readers must not depend on this order.
 - Compatible additions increase the minor version; breaking syntax changes increase the major version.
 - Parsers report unsupported versions clearly.
 - Editors and formatters should preserve unknown directives where practical.
+
+### Changes from 0.2
+
+- Optional `ROADMAP` block with `ITEM` entries (`STATE`, `PRIORITY`, `TARGET`, `WHEN`, `PROGRESS`, `DEPENDS`, …).
+- A file may hold only a roadmap (no release yet).
+- The 0.3 additions are compatible: 0.2 files are valid 0.3 files, and a 0.2 reader that warns about unknown
+  directives still reads the releases of a 0.3 file.
 
 ### Changes from 0.1
 

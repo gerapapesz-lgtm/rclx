@@ -1,0 +1,60 @@
+RCLX 0.3
+
+# A small project that plans in the open: roadmap first, then the release history.
+PROJECT "Roadmap example"
+ID "roadmap-example"
+LANGUAGES en hu
+
+ROADMAP
+UPDATED 2026-12-02
+SUMMARY "Next steps of the example app"
+SUMMARY@hu "A példa alkalmazás következő lépései"
+
+ITEM EX-R-01
+STATE in-progress
+SCOPE sync
+PRIORITY high
+TARGET 1.1.0
+PROGRESS 60
+TITLE "Offline mode"
+TITLE@hu "Offline mód"
+ENDITEM
+
+ITEM EX-R-02
+STATE planned
+WHEN 2027-Q2
+TITLE "Shared lists"
+TITLE@hu "Megosztott listák"
+DEPENDS EX-R-01
+ENDITEM
+
+ITEM EX-R-03
+STATE idea
+PRIORITY low
+TITLE "Dark app icon"
+TITLE@hu "Sötét alkalmazásikon"
+ENDITEM
+
+ITEM EX-R-04
+STATE done
+TARGET 1.0.0
+TITLE "First public release"
+TITLE@hu "Első nyilvános kiadás"
+ENDITEM
+
+ENDROADMAP
+
+RELEASE 1.0.0
+DATE 2026-11-20
+STATUS released
+SUMMARY "First public release"
+SUMMARY@hu "Első nyilvános kiadás"
+
+CHANGE EX-1.0.0-01
+TYPE added
+TITLE "Lists and reminders"
+TITLE@hu "Listák és emlékeztetők"
+ENDCHANGE
+
+ENDRELEASE
+ENDRCLX

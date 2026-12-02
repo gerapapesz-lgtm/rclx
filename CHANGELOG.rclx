@@ -1,9 +1,37 @@
-RCLX 0.2
+RCLX 0.3
 
 PROJECT "RCLX specification"
 ID "rclx-spec"
 CHANNEL draft
 LANGUAGES hu en
+
+RELEASE 0.3.0
+DATE 2026-12-02
+STATUS released
+SUMMARY@hu "Ütemterv (roadmap) a kiadási történet mellett."
+SUMMARY@en "A roadmap next to the release history."
+
+CHANGE RCLX-0.3.0-01
+TYPE added
+SCOPE syntax
+AUDIENCE all
+IMPACT minor
+TITLE@hu "ROADMAP blokk ITEM elemekkel"
+TITLE@en "ROADMAP block with ITEM entries"
+DETAIL@hu "Állapot (ötlet, tervezett, folyamatban, kész, elvetve), prioritás, cél verzió, időszak (év, félév, negyedév, hónap, nap), készültség és függőségek."
+DETAIL@en "State (idea, planned, in progress, done, dropped), priority, target version, period (year, half, quarter, month, day), progress and dependencies."
+ENDCHANGE
+
+CHANGE RCLX-0.3.0-02
+TYPE changed
+SCOPE validation
+AUDIENCE all
+IMPACT minor
+TITLE@hu "Kiadás nélküli fájl is érvényes, ha van ütemterve"
+TITLE@en "A file without releases is valid when it has a roadmap"
+ENDCHANGE
+
+ENDRELEASE
 
 RELEASE 0.2.0
 DATE 2026-11-29
