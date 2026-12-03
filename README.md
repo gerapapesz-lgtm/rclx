@@ -7,8 +7,11 @@ az ütemtervét (roadmap) is.
 **EN** · A structured, multilingual changelog format with the `.rclx` extension. Readable and writable by people,
 easy to validate by software; one file holds a project's whole release history – and, since 0.3, its roadmap.
 
+**Megnyitás · Opening:** az `.rclx` fájlok az ingyenes **Grandfile**-lal olvashatók és szerkeszthetők (Windows) ·
+`.rclx` files can be read and edited with the free **Grandfile** (Windows): <https://software.gerappa.eu/grandfile>
+
 ```rclx
-RCLX 0.2
+RCLX 0.3
 
 PROJECT "Grandfile"
 ID "grandfile"
@@ -43,11 +46,19 @@ ENDRCLX
 
 ## Tooling
 
-- **Grandfile** (Windows) opens `.rclx` files as a release-history view: validation with exact positions, syntax
-  highlighting, type / audience / scope filters, language switch, a form to add changes with the next free
-  identifier, canonical formatting and Markdown / HTML export; since 0.3 a roadmap view (progress, milestones,
-  board by state). Its parser is the current reference implementation
-  (`src/Grandfile.Rclx` in the Grandfile repository).
+- **[Grandfile](https://software.gerappa.eu/grandfile)** (Windows, free) opens `.rclx` files as a release-history
+  view: validation with exact positions, syntax highlighting, type / audience / scope filters, language switch, a
+  form to add changes with the next free identifier, canonical formatting and Markdown / HTML export; since 0.3 a
+  roadmap view (progress, milestones, board by state). Its parser is the current reference implementation.
+
+Building another tool for RCLX? Open an issue and it will be listed here.
+
+## License
+
+The RCLX specification, the examples and this README are licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE): you may use, share and adapt them for any
+purpose, also commercially, and build free or paid software that reads or writes RCLX, as long as you credit
+“RCLX by Gera Software” and link to this repository.
 
 ## Name
 

@@ -388,6 +388,11 @@ Readers must not depend on this order.
 RCLX files are data. Implementations must not execute, evaluate or fetch anything named in a file. `REF` values are
 plain text; tools may show them as links but should open them only on an explicit user action.
 
-## 18. License and governance
+## 18. License, governance and implementations
 
-Not decided yet. The project owner chooses the license of the specification and the reference implementation.
+This specification is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), see `LICENSE`.
+Anyone may implement RCLX in free or commercial software without fees; credit “RCLX by Gera Software” and link to
+the repository. The format is maintained by Gera Software; changes are proposed through issues in the repository.
+
+Known implementations: [Grandfile](https://software.gerappa.eu/grandfile) (Windows, free) reads, validates, edits
+and formats RCLX and shows releases and the roadmap; its parser is the reference implementation.
